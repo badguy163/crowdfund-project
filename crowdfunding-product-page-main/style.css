@@ -1,0 +1,373 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, Courier, monospace;
+    background: #f5f5f5;
+    color: #111;
+}
+.hero{
+    background: url(images/image-hero-desktop.jpg) center/cover no-repeat;
+    height: 320px;
+    position: relative;
+}
+nav{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;
+}
+.logo{
+    color: white;
+    font-size: 2rem;
+}
+.nav-links{
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+.hero::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+.nav-links a{
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+.container{
+    width: 90%;
+    max-width: 750px;
+    margin: 80px auto 80px;
+    position: relative;
+    z-index: 1;
+}
+.project-card,
+.stats-card,
+.about-card{
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e5e5;
+}
+.project-card{
+    text-align: center;
+    position: relative;
+}
+.master-logo{
+    width: 60px;
+    height: 60px;
+    background: #000;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -70px auto 25px;
+    font-weight: bold;
+}
+.project-card h1{
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+.project-card p{
+    color: #777;
+    line-height: 1.7;
+}
+.project-buttons{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 20px;
+}
+.back-btn,
+.reward-bottom button,
+.pledge-action button{
+    background: hsl(176, 50%, 47%);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.back-btn:hover{
+    background: hsl(176, 58%, 28%);
+    transition: 0.3s;
+}
+.bookmark-btn{
+    border: none;
+    background: #f0f0f0;
+    padding: 15px 30px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #777;
+    font-weight: 700;
+}
+.stats-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    margin-bottom: 35px;
+}
+.stats-grid div{
+    border-right: 1px solid #ddd;
+}
+.stats-grid div:last-child{
+    border-right: none;
+}
+.stats-grid h2{
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+.stats-grid p{
+    color: #777;
+}
+.progress-bar{
+    width: 100%;
+    height: 14px;
+    background: #ececec;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.progress{
+    width: 80%;
+    height: 14px;
+    background: hsl(176, 50%, 47%);
+}
+.about-card h2{
+    margin-bottom: 25px;
+}
+.about-card p{
+    color: #777;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+.reward-box{
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+}
+.reward-top,
+.reward-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.reward-top span{
+    color: hsl(176, 50%, 47%);
+    font-weight: 700;
+}
+.reward-bottom h2{
+    font-size: 2rem;
+}
+.reward-bottom h2 span{
+    font-size: 1rem;
+    color: #777;
+}
+.disabled{
+    opacity: 0.9;
+}
+.disabled button{
+    background: #999;
+}
+.container-modal{
+   
+}
+.modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: auto;
+    padding: 40px 20px;
+    z-index: 1000;
+}
+.modal{
+    background: white;
+    width: 100%;
+    max-width: 760px;
+    border-radius: 15px;
+    padding: 35px;
+}
+.modal-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.close-btn{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.modal-text{
+    color: #777;
+    margin: 20px 0 30px;
+}
+.pledge-card{
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.pledge-card p{
+    color: #777;
+    line-height: 1.9;
+}
+.pledge-card .active{
+    border: 2px solid hsl(176, 50%, 47%);
+}
+.pledge-content{
+    padding: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.pledge-content input{
+    margin-top: 5px;
+}
+.pledge-title{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.pledge-title span{
+    color: hsl(176, 50%, 47%);
+    font-weight: 700;
+}
+.pledge-info p{
+    color: #777;
+    line-height: 1.8;
+}
+.left-count{
+    margin-left: auto;
+    white-space: nowrap;
+}
+.left-count span{
+    color: #777;
+    font-size: 1rem;
+}
+.pledge-footer{
+    border-top: 1px solid #eee;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.pledge-footer p{
+    color: #777;
+}
+.pledge-actions{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.pledge-actions button{
+    background: hsl(176, 50%, 47%);
+    padding: 15px 30px;
+    color: white;
+    font-weight: 500;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.pledge-actions button:hover{
+    background: hsl(176, 58%, 28%);
+    transition: 0.3s;
+}
+.price-input{
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.price-input input{
+    border: none;
+    width: 50px;
+    outline: none;
+    font-weight: 700;
+}
+@media (max-width:768px){
+    nav{
+        padding: 25px 20px;
+    }
+    .nav-links{
+        display: none;
+    }
+    .container{
+        width: 92%;
+        margin-top: 60px;
+    }
+    .project-card,
+    .stats-card,
+    .about-card,
+    .modal{
+        padding: 25px;
+    }
+    .project-card h1{
+        font-size: 1.5rem;
+        line-height: 1.4;
+    }
+    .project-buttons{
+        flex-direction: column;
+    }
+    .bookmark-btn{
+        justify-content: center;
+    }
+    .stats-grid{
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+    .stats-grid div{
+        border-right: none;
+        border-bottom: 1px solid white;
+        padding-bottom: 20px;
+    }
+    .stats-grid div:last-child{
+        border-bottom: none;
+    }
+    .reward-top,
+    .reward-bottom,
+    .pledge-footer,
+    .pledge-content{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .reward-bottom button{
+        width: 100%;
+        margin-top: 20px;
+    }
+    .left-count{
+        margin-left:0 ;
+        margin-top: 20px;
+    }
+    .pledge-actions{
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 20px;
+    }
+    .pledge-actions button{
+        width: 100%;
+    }
+    .price-input{
+        width: 100%;
+        justify-content: center;
+    }
+}
